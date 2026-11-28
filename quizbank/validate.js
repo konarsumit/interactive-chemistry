@@ -26,7 +26,10 @@ for(const f of process.argv.slice(2)){
   if(![0,1,2,3].includes(q.answer))err(w+' answer index');else dist[q.answer]++;
   if(!q.explanation||q.explanation.length<40)err(w+' explanation too short')}
   if(q.figure){if(!q.figure.src||!/\.(svg|png|jpe?g|webp)$/i.test(q.figure.src))err(w+' figure.src must be an .svg/.png/.jpg/.webp path');else if(!fs.existsSync(path.join(__dirname,q.figure.src)))err(w+' figure file not found: '+q.figure.src);if(!q.figure.alt||q.figure.alt.length<30)err(w+' figure needs alt text (30+ characters) that describes it without naming the answer');else nfig.n++}
-  const all=[q.q,q.explanation||'',q.model||'',...(q.options||[]),...((q.points||[]).map(p=>p&&p.t||''))].join(' ');
+  if(q.answerFigure){const af=q.answerFigure;if(!af.src||!/\.(svg|png|jpe?g|webp)$/i.test(af.src))err(w+' answerFigure.src must be an .svg/.png/.jpg/.webp path');else if(!fs.existsSync(path.join(__dirname,af.src)))err(w+' answerFigure file not found: '+af.src);if(!af.alt||af.alt.length<30)err(w+' answerFigure needs alt text (30+ characters)')}
+  if(q.why!==undefined&&(!Array.isArray(q.why)||q.why.length!==4||q.why.some(x=>typeof x!=='string'||x.length<10)))err(w+' why must be 4 strings (one per option, same order as options)');
+  if(q.table){const t=q.table;if(!Array.isArray(t.columns)||!Array.isArray(t.rows)||!t.rows.length||t.rows.some(r=>!Array.isArray(r)||r.length!==t.columns.length))err(w+' table rows must match the number of columns')}
+  const all=[q.q,q.explanation||'',q.model||'',...(q.options||[]),...(q.why||[]),...((q.points||[]).map(p=>p&&p.t||''))].join(' ');
   if(/(?<![.\d])\b(19|20)\d\d\b(?![.,]?\d)/.test(all))err(w+' contains a year');
   if(/past paper|specimen|SQA|June|Paper \d|mark scheme|examiner|Section [AB]\b/i.test(all))err(w+' mentions exam source');
   if(seen.has(q.q))err(w+' duplicate question text');seen.add(q.q)});

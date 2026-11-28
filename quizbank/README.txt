@@ -1,8 +1,9 @@
-CHEMISTRY QUIZ BANK  (8 pages, one shared layout)
+CHEMISTRY QUIZ BANK  (9 pages, one shared layout)
 
 Files
   n5.html, higher.html, ah.html, gcse-aqa.html, gcse-ocr-a.html,
-  alevel-aqa.html, alevel-ocr-a.html, alevel-ocr-b.html   -> the 8 pages
+  alevel-aqa.html, alevel-ocr-a.html, alevel-ocr-b.html,
+  alevel-wjec-wales.html                                  -> the 9 pages
   quiz.css, quiz.js                                       -> shared layout + logic (edit once, all pages change)
   banks/<id>.js                                           -> the questions for each page (edit these to expand)
 
@@ -44,3 +45,15 @@ FIGURES IN WRITTEN QUESTIONS
 Written questions accept the same optional figure field as multiple choice:
   figure:{src:'img/name.svg', alt:'30+ characters describing the picture without giving the answer', caption:'optional'}
 Draw graphs/diagrams yourself (never copy from exam papers); put the file in img/.
+
+NEW FIELDS (added with the WJEC page)
+  why:[a,b,c,d]  (multiple choice)  One short reason per option, in the SAME order as options[]. Shown after the student answers,
+                 with a text label (Correct / Incorrect) as well as colour.
+  table:{caption,columns:[...],rows:[[...],...]}   Data table shown under the question text (scrolls sideways on phones).
+  answerFigure:{src,alt,caption}   A diagram shown ONLY after the answer is revealed (mechanisms, repeat units, worked graphs).
+                 Use figure for the picture a student needs to see before answering; use answerFigure for anything that gives the answer away.
+  validate.js checks all three (file exists, alt text, 4 why entries, table rows match columns).
+  difficulty / skill / tier are optional labels and are not shown to students.
+
+COURSE-CARD COUNTS
+  node build-counts.js   writes counts.json (questions, multiple choice, written marks, topics per bank) so cards need not be typed by hand.
