@@ -83,6 +83,7 @@ table.dt th{background:#f1f5f9}
 ol.method li{margin:6px 0}
 body.teach{font-size:19px}body.teach .wrap{max-width:1500px}body.teach header p,body.teach .chips,body.teach .msbox,body.teach .notes,body.teach .real,body.teach .qbody>.final>.meta,body.teach .spec .note,body.teach #bannerBox,body.teach .final .meta{display:none}
 body.teach .stem{font-size:1.15rem}body.teach .mol svg{width:min(620px,92vw)!important;height:auto!important}body.teach .mol .cap{font-size:1rem}body.teach .step{font-size:1.1rem}body.teach .spec button{font-size:1rem;padding:6px 12px}
+@media (max-width:600px){nav.tabs button{padding:8px 10px;font-size:.95rem}#teachBtn{font-size:.9rem}header .wrap{padding:0 10px}}
 @media (max-width:600px){.filters{position:static}header h1{font-size:1.25rem}.qbody{padding:4px 10px 14px}.mol svg{max-width:100%}}
 @media print{.filters,nav.tabs,.ctrl,.spec .sh button{display:none}.qbody{display:block}.step,.final{display:block}}
 </style>
@@ -91,10 +92,10 @@ body.teach .stem{font-size:1.15rem}body.teach .mol svg{width:min(620px,92vw)!imp
 <header><div class="wrap">
 <h1>The A to Z of NMR · original spectroscopy problems</h1>
 <p>260 original NMR, IR, mass-spectrometry and elemental-analysis problems in 26 sets of ten (A to Z) for A-level and Advanced Higher chemistry. Open a question, try it yourself, then reveal the reasoning one step at a time.</p>
-<button id="teachBtn" class="btn" type="button" style="float:right;background:#fff" title="Larger spectra and structures, less text – for screen sharing">Teaching mode: off</button>
 <nav class="tabs" id="tabs">
 <button data-p="pq" class="on">Questions</button><button data-p="pm">How to solve</button><button data-p="pd">Data tables</button><button data-p="ps">About</button>
 </nav>
+<button id="teachBtn" class="btn" type="button" style="background:#fff;margin-top:12px" title="Larger spectra and structures, less text – for screen sharing">Teaching mode: off</button>
 </div></header>
 <main class="wrap">
 <div id="bannerBox"></div>
